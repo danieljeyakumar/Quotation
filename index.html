@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ComputerHouz — Quotation</title>
+  <style>
+    /* BRAND VARIABLES */
+    :root {
+      --accent: #29abe2;
+      --brand-dark: #262262;
+      --muted: #666;
+      --paper: #fff;
+      --bg: #f3f6fb;
+    }
+
+    /* RESET & BASE STYLES */
+    * { box-sizing: border-box; }
+    
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      padding: 20px;
+      color: #222;
+      -webkit-print-color-adjust: exact !important; 
+      print-color-adjust: exact !important;
+    }
+
+    /* A4 CONTAINER SETUP */
+    .container {
+      max-width: 800px; 
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 40px;
+      min-height: 1000px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    /* HEADER LAYOUT */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #edf2f7;
+      border-top: none !important;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+      isolation: isolate; 
+      background-color: #fff; 
+    }
+    
+    /* Logo Wrapper */
+    header > div {
+        border: none !important;
+        outline: none !important;
+    }
+
+    /* LOGO STYLING WITH FLOATING SHADOW */
+    .logo {
+      max-height: 85px;
+      width: auto;
+      display: block;
+      mix-blend-mode: multiply; 
+      filter: contrast(1.02); 
+      border: none !important; 
+      outline: none !important;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25); /* floating shadow */
+    }
+
+    .doc-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--brand-dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: right;
+      line-height: 1;
+    }
+    
+    .doc-subtitle {
+      font-size: 13px;
+      color: var(--accent);
+      text-align: right;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    /* FORM INPUTS */
+    label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 4px 0;
+      border: none;
+      border-bottom: 1px solid #eee;
+      font-size: 13px;
+      font-family: inherit;
+      background: transparent;
+      color: #333;
+    }
+    
+    input:focus, textarea:focus, select:focus { outline: none; border-bottom-color: var(--accent); }
+    textarea { resize: none; }
+    
+    /* GRID SYSTEM */
+    .row { display: flex; gap: 30px; }
+    .col { flex: 1; }
+    .col-right { flex: 0 0 200px; }
+
+    /* TABLE STYLES */
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; margin-bottom: 20px; }
+    th {
+      text-align: left; padding: 8px 5px; border-bottom: 2px solid var(--brand-dark);
+      color: var(--brand-dark); font-size: 11px; text-transform: uppercase;
+    }
+    td { padding: 8px 5px; border-bottom: 1px solid #f0f0f0; vertical-align: top; font-size: 13px; }
+
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    
+    /* REMOVE BUTTON */
+    .action-btn {
+      background: #fff; border: 1px solid #ddd; color: #d32f2f; cursor: pointer;
+      font-size: 12px; padding: 2px 6px; border-radius: 3px;
+    }
+    .action-btn:hover { background: #ffebeb; }
+
+    /* TOTALS SECTION */
+    .totals-wrapper { display: flex; justify-content: flex-end; }
+    .totals-box { width: 260px; }
+    .line-item { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
+    .grand-total {
+      border-top: 2px solid var(--brand-dark);
+      margin-top: 8px; padding-top: 8px; font-size: 16px; font-weight: bold; color: var(--brand-dark);
+      display: flex; justify-content: space-between;
+    }
+
+    /* ACCEPTANCE SECTION */
+    .acceptance {
+      margin-top: 40px; padding-top: 20px; border-top: 1px dashed #ccc; page-break-inside: avoid;
+    }
+    .sign-area {
+      margin-top: 40px; border-top: 1px solid #000; width: 180px; padding-top: 5px; font-size: 12px; text-align: center;
+    }
+
+    /* SCREEN CONTROLS */
+    .screen-controls {
+      max-width: 800px; margin: 0 auto 10px; display: flex; justify-content: flex-end; gap: 10px;
+    }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+    .btn-ghost { background: transparent; color: var(--brand-dark); border: 1px solid #ccc; }
+
+    /* PDF / PRINT SETTINGS */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #fff; margin: 0; padding: 0; width: 100%; height: 100%;
+      }
+      .container {
+        box-shadow: none; margin: 0; width: 100%; max-width: 100%;
+        padding: 1.5cm; 
+        border: none;
+      }
+      .screen-controls, .action-btn, #addItemRowBtn { display: none !important; }
+      
+      input, textarea, select { border-bottom: none; }
+      input::placeholder, textarea::placeholder { color: transparent; }
+      
+      /* LOGO SHADOW IN PDF */
+      .logo { 
+        display: block !important;
+        max-height: 85px;
+        border: none !important;
+        outline: none !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.25); /* floating shadow */
+      }
+      
+      header { 
+        background-color: #ffffff !important;
+        border-top: none !important; 
+      }
+
+      /* Remove dropdown arrow in PDF */
+      select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="screen-controls">
+    <button class="btn" onclick="addItem()">+ Add Item</button>
+    <button class="btn btn-ghost" onclick="window.print()">Download PDF / Print</button>
+  </div>
+
+  <div class="container">
+    <header>
+      <div>
+        <img src="computerhouz_logo.png" alt="ComputerHouz Logo" class="logo" />
+      </div>
+      <div>
+        <div class="doc-title">QUOTATION</div>
+        <div class="doc-subtitle">Computer Sales & Services</div>
+      </div>
+    </header>
+
+    <div class="row">
+      <div class="col">
+        <label>Prepared By</label>
+        <input type="text" value="COMPUTERHOUZ" style="font-weight:bold; color:var(--brand-dark); font-size:14px;" readonly />
+        <input type="text" value="Computer Sales & Service" readonly />
+
+        <label style="margin-top:20px;">Prepared For (Client)</label>
+        <input id="clientCompany" type="text" placeholder="Client Company Name" />
+        <input id="clientContact" type="text" placeholder="Attention To / Address" />
+      </div>
+
+      <div class="col col-right">
+        <div style="margin-bottom:15px;">
+          <label class="text-right">Date Issued</label>
+          <input id="quoteDate" type="date" class="text-right" />
+        </div>
+
+        <div style="margin-bottom:15px;">
+          <label class="text-right">Quotation No.</label>
+          <input id="quoteNo" type="text" class="text-right" style="font-weight:bold;" readonly />
+        </div>
+
+        <div>
+          <label class="text-right">Validity</label>
+          <select class="text-right" style="direction: rtl;">
+            <option>Valid for 14 Days</option>
+            <option>Valid for 30 Days</option>
+            <option>Valid for 7 Days</option>
+            <option>Cash on Delivery</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:50%">Description</th>
+          <th style="width:10%" class="text-center">Qty</th>
+          <th style="width:15%" class="text-right">Unit Price</th>
+          <th style="width:20%" class="text-right">Amount</th>
+          <th style="width:5%"></th>
+        </tr>
+      </thead>
+      <tbody id="itemsBody"></tbody>
+    </table>
+
+    <div style="margin-top:-15px; margin-bottom:30px;">
+      <button id="addItemRowBtn" onclick="addItem()" style="background:none; border:none; color:var(--accent); font-size:12px; cursor:pointer; padding:0;">+ Add Line</button>
+    </div>
+
+    <div class="row" style="align-items: flex-start;">
+      <div class="col">
+        <label>Remarks / Notes</label>
+        <textarea id="notes" rows="5" placeholder="Terms: Warranty 1 year carry-in. Goods sold are not returnable."></textarea>
+      </div>
+      
+      <div class="col-right totals-wrapper">
+        <div class="totals-box">
+         <div class="line-item" style="justify-content: flex-start; gap: 10px;">
+            <span>Subtotal</span>
+            <span id="subtotal" style="text-align:right; width:auto; margin-left:3cm;">0.00</span>
+         </div>
+          <div class="line-item" style="align-items: center;">
+            <span>Deposit</span>
+            <input id="deposit" type="number" value="0.00" step="0.01"
+  style="width:80px; text-align:right; margin-right:0.66cm;"
+  oninput="recalc()" />
+          </div>
+          <div class="grand-total" style="justify-content: flex-start; gap: 120px;">
+            <span>Total</span>
+            <span id="grandtotal" style="text-align:right; width:auto;">0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acceptance">
+      <div style="font-weight:bold; font-size:13px; margin-bottom:5px;">QUOTATION ACCEPTANCE</div>
+      <p style="font-size:11px; color:#555; margin:0;">I acknowledge the terms above and accept this quotation.</p>
+      
+      <div style="display:flex; justify-content:space-between;">
+        <div class="sign-area">
+          Signature & Company Stamp
+        </div>
+        <div class="sign-area">
+          Date
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // DATE & QUOTE NO
+    const dateInput = document.getElementById('quoteDate');
+    const noInput = document.getElementById('quoteNo');
+    dateInput.valueAsDate = new Date();
+    function updateQuoteNo() {
+      const val = dateInput.value; 
+      if (!val) return;
+      const parts = val.split('-');
+      const yyyy = parts[0];
+      const mm = parts[1];
+      const dd = parts[2];
+      noInput.value = `Q-${yyyy}/${mm}/${dd}`;
+    }
+    dateInput.addEventListener('change', updateQuoteNo);
+    updateQuoteNo(); 
+
+    // CALCULATION LOGIC
+    function fmt(n) { return Number(n || 0).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+    function createRow(item) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input class="desc" type="text" value="${item.desc}" placeholder="Item Description" /></td>
+        <td><input class="qty text-center" type="number" value="${item.qty}" min="1" oninput="recalc()" /></td>
+        <td><input class="unit text-right" type="number" value="${item.unit}" step="0.01" oninput="recalc()" /></td>
+        <td class="amount text-right">${fmt(item.qty * item.unit)}</td>
+        <td class="text-center"><button class="action-btn" onclick="this.closest('tr').remove(); recalc()">x</button></td>
+      `;
+      tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => {
+        const q = tr.querySelector('.qty').value;
+        const u = tr.querySelector('.unit').value;
+        tr.querySelector('.amount').innerText = fmt(q * u);
+        recalc();
+      }));
+      return tr;
+    }
+
+    function addItem(desc = '', qty = 1, unit = 0) {
+      document.getElementById('itemsBody').appendChild(createRow({ desc, qty, unit }));
+      recalc();
+    }
+
+    function recalc() {
+      let sub = 0;
+      document.querySelectorAll('#itemsBody tr').forEach(tr => {
+        const q = Number(tr.querySelector('.qty').value || 0);
+        const u = Number(tr.querySelector('.unit').value || 0);
+        sub += q * u;
+        tr.querySelector('.amount').innerText = fmt(q * u);
+      });
+
+      let dep = parseFloat(document.getElementById('deposit').value) || 0;
+      dep = dep.toFixed(2);
+      document.getElementById('deposit').value = dep;
+
+      document.getElementById('subtotal').innerText = fmt(sub);
+      document.getElementById('grandtotal').innerText = fmt(sub - dep);
+    }
+
+    // INIT SAMPLE DATA
+    addItem('Custom PC Build (i5, 16GB, 512GB)', 1, 2200);
+    addItem('Asus Motherboard', 1, 450);
+    recalc();
+  </script>
+</body>
+</html>
